@@ -30,8 +30,8 @@ local Theme = {
 }
 
 local Config = {
-    Width = 322,
-    Height = 480,
+    Width = 400,
+    Height = 552,
 
     RowHeight = 22,
     Indentation = 16,
@@ -40,9 +40,8 @@ local Config = {
     SearchDelay = 0.18,
 
     RefreshInterval = 0.65,
-    SearchRefreshInterval = 2,
+    SearchRefreshInterval = 2
 }
-
 
 -- Utility Functions
 
@@ -328,8 +327,8 @@ function Explorer.new(Loaded)
         BackgroundColor3 = Theme.Topbar,
         BorderSizePixel = 0,
 
-        Position = UDim2.fromOffset(0, -40),
-        Size = UDim2.new(1, 0, 0, 40),
+        Position = UDim2.fromOffset(0, -48),
+        Size = UDim2.new(1, 0, 0, 48)
     }, self.Window)
 
     CreateCorner(self.Topbar, 3)
@@ -369,8 +368,8 @@ function Explorer.new(Loaded)
         "TextBox",
         self.Topbar,
         "",
-        UDim2.fromOffset(5, 18),
-        UDim2.new(1, -10, 0, 18)
+        UDim2.fromOffset(6, 22),
+        UDim2.new(1, -12, 0, 21)
     )
 
     self.Topbar_Searchbar.Name = "Searchbar"
@@ -1130,22 +1129,20 @@ function Explorer.new(Loaded)
         frame.ObjectName.Text = object.Name
 
         frame.ObjectName.Position = UDim2.fromOffset(
-            indentation + 34,
+            indentation + 40,
             0
         )
 
         frame.ObjectName.Size = UDim2.new(
             1,
-            -indentation - 42,
+            -indentation - 48,
             1,
             0
         )
 
 
-        -- Object icon
-
         frame.ObjectImage.Position = UDim2.fromOffset(
-            indentation + 17,
+            indentation + 18,
             3
         )
 
