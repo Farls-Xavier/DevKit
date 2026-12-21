@@ -3,14 +3,14 @@
 local Explorer = {}
 
 
---// Services
+-- Services
 
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 
 
---// Configuration
+-- Configuration
 
 local Theme = {
     Background = Color3.fromRGB(11, 13, 16),
@@ -44,7 +44,7 @@ local Config = {
 }
 
 
---// Utility Functions
+-- Utility Functions
 
 local function Create(className, properties, parent)
     local object = Instance.new(className)
@@ -112,7 +112,7 @@ local function DecodeJSON(value)
 end
 
 
---// Roblox API
+-- Roblox API
 
 local function BuildAPI(api)
     local classes = {}
@@ -234,7 +234,7 @@ local function BuildAPI(api)
 end
 
 
---// Explorer Constructor
+-- Explorer Constructor
 
 function Explorer.new(Loaded)
     local self = {}
@@ -264,7 +264,7 @@ function Explorer.new(Loaded)
         "TextChatService",
     }
 
-    --// Internal State
+    -- Internal State
 
     local GetProperties = BuildAPI(self.API)
 
@@ -291,7 +291,7 @@ function Explorer.new(Loaded)
     local SelectObject
     local HideMenu
 
-    --// ScreenGui
+    -- ScreenGui
 
     self.ScreenGui = Create("ScreenGui", {
         Name = "DevKit_Explorer",
@@ -303,7 +303,7 @@ function Explorer.new(Loaded)
     })
 
 
-    --// Main Window
+    -- Main Window
 
     self.Window = Create("Frame", {
         Name = "Window",
@@ -320,7 +320,7 @@ function Explorer.new(Loaded)
     CreateCorner(self.Window, 3)
 
 
-    --// Topbar
+    -- Topbar
 
     self.Topbar = Create("Frame", {
         Name = "Topbar",
@@ -363,7 +363,7 @@ function Explorer.new(Loaded)
     self.Topbar_Close.TextXAlignment = Enum.TextXAlignment.Center
 
 
-    --// Searchbar
+    -- Searchbar
 
     self.Topbar_Searchbar = CreateText(
         "TextBox",
@@ -396,12 +396,12 @@ function Explorer.new(Loaded)
         Position = UDim2.new(1, 2, 0, 1),
         Size = UDim2.fromOffset(15, 15),
 
-        Image = "rbxassetid://13850024796",
+        Image = "rbxassetid:13850024796",
         ImageColor3 = Theme.Placeholder,
     }, self.Topbar_Searchbar)
 
 
-    --// Explorer ScrollingFrame
+    -- Explorer ScrollingFrame
 
     self.ExplorerScrolling = Create("ScrollingFrame", {
         Name = "ExplorerScrolling",
@@ -434,7 +434,7 @@ function Explorer.new(Loaded)
     EmptyLabel.Visible = false
 
 
-    --// Node Template
+    -- Node Template
 
     self.Template_Node = Create("Frame", {
         Name = "Template_Node",
@@ -458,7 +458,7 @@ function Explorer.new(Loaded)
         Position = UDim2.fromOffset(4, 3),
         Size = UDim2.fromOffset(16, 16),
 
-        Image = "rbxassetid://6511490623",
+        Image = "rbxassetid:6511490623",
         ImageRectOffset = Vector2.new(144, 16),
         ImageRectSize = Vector2.new(16, 16),
 
@@ -475,7 +475,7 @@ function Explorer.new(Loaded)
         Position = UDim2.fromOffset(21, 3),
         Size = UDim2.fromOffset(16, 16),
 
-        Image = "rbxassetid://135148380892747",
+        Image = "rbxassetid:135148380892747",
         ImageRectOffset = Vector2.new(416, 512),
         ImageRectSize = Vector2.new(32, 32),
     }, self.Template_Node)
@@ -494,7 +494,7 @@ function Explorer.new(Loaded)
     self.ObjectName.TextColor3 = Theme.SecondaryText
 
 
-    --// Properties Window
+    -- Properties Window
 
     self.Properties = Create("Frame", {
         Name = "Properties",
@@ -550,7 +550,7 @@ function Explorer.new(Loaded)
     }, self.Properties)
 
 
-    --// Context Menu
+    -- Context Menu
 
     local MenuOverlay = Create("TextButton", {
         Name = "ContextOverlay",
@@ -581,7 +581,7 @@ function Explorer.new(Loaded)
     CreateCorner(self.ContextMenu, 4)
 
 
-    --// Root Instances
+    -- Root Instances
 
     for _, rootName in ipairs(self.Roots) do
         local success, object = pcall(function()
@@ -601,7 +601,7 @@ function Explorer.new(Loaded)
     table.insert(Roots, self.NilInstances)
 
 
-    --// Property Functions
+    -- Property Functions
 
     local function UpdateProperties()
         if not self.Selected then
@@ -852,7 +852,7 @@ function Explorer.new(Loaded)
     end)
 
 
-    --// Context Menu Functions
+    -- Context Menu Functions
 
     HideMenu = function()
         MenuOverlay.Visible = false
@@ -976,7 +976,7 @@ function Explorer.new(Loaded)
     MenuOverlay.MouseButton2Click:Connect(HideMenu)
 
 
-    --// Icon Functions
+    -- Icon Functions
 
     local function SetObjectIcon(image, object)
         local success = pcall(function()
@@ -988,7 +988,7 @@ function Explorer.new(Loaded)
         end)
 
         if not success then
-            image.Image = "rbxasset://textures/ClassImages.png"
+            image.Image = "rbxasset:textures/ClassImages.png"
             image.ImageRectOffset = Vector2.zero
             image.ImageRectSize = Vector2.new(16, 16)
         end
@@ -1010,7 +1010,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Node Appearance
+    -- Node Appearance
 
     local function UpdateAppearance(slot)
         local frame = slot.Frame
@@ -1030,7 +1030,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Row Pool
+    -- Row Pool
 
     local function CreateRow()
         local frame = self.Template_Node:Clone()
@@ -1173,7 +1173,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Rendering
+    -- Rendering
     -- Only creates enough rows to cover the visible area.
 
     Render = function()
@@ -1214,7 +1214,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Hierarchy Functions
+    -- Hierarchy Functions
 
     local function GetVisibleChildren(object)
         local children = {}
@@ -1316,7 +1316,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Refresh
+    -- Refresh
 
     Refresh = function()
         if Destroyed then
@@ -1350,7 +1350,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Search
+    -- Search
 
     local function Search()
         SearchRevision = SearchRevision + 1
@@ -1390,7 +1390,7 @@ function Explorer.new(Loaded)
     ):Connect(Render)
 
 
-    --// Public Selection Functions
+    -- Public Selection Functions
 
     function self:Select(object)
         SelectObject(object)
@@ -1431,7 +1431,7 @@ function Explorer.new(Loaded)
     end
 
 
-    --// Window Dragging
+    -- Window Dragging
 
     local DragInput = nil
     local DragStart = nil
@@ -1512,7 +1512,7 @@ function Explorer.new(Loaded)
     end)
 
 
-    --// Visibility
+    -- Visibility
 
     function self:Show()
         if Destroyed then
@@ -1552,7 +1552,7 @@ function Explorer.new(Loaded)
     end)
 
 
-    --// Cleanup
+    -- Cleanup
 
     local function Cleanup()
         if Destroyed then
@@ -1594,7 +1594,7 @@ function Explorer.new(Loaded)
     self.ScreenGui.Destroying:Connect(Cleanup)
 
 
-    --// Initialization
+    -- Initialization
 
     self.ScreenGui.Parent = Loaded.GuiParent
         or Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -1617,7 +1617,7 @@ function Explorer.new(Loaded)
     Refresh()
 
 
-    --// Automatic Updates
+    -- Automatic Updates
 
     task.spawn(function()
         while not Destroyed do
