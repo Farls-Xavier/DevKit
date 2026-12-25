@@ -40,13 +40,30 @@ local Cache = {}
 local Loaded = {}
 local Running = {}
 
+local Debug = true
+
+local function log(category, ...)
+
+    if not Debug then
+        
+        return
+
+    end
+
+    print("[DevKit] [" .. category .. "]", ...)
+
+end
+
 local function loadModule(path)
 
     if Cache[path] ~= nil then
 
+        log("Cache", "Using cached script:", path)
         return Cache[path]
 
     end
+
+    log("Download", "Downloading:", path)
 
     local source = httpget(url .. path)
 
@@ -62,6 +79,8 @@ local function loadModule(path)
 
     Cache[path] = result
 
+    log("Cache", "Cached script:", path)
+
     return result
 
 end
@@ -70,9 +89,12 @@ local function loadDependency(dependency, status)
 
     if Loaded[dependency] then
 
+        log("Dependency", "Already initialized:", dependency)
         return Loaded[dependency]
 
     end
+
+    log("Dependency", "Initializing:", dependency)
 
     local path = Dependencies[dependency]
 
@@ -98,6 +120,8 @@ local function loadDependency(dependency, status)
 
     Loaded[dependency] = loadedDependency
 
+    log("Dependency", "Initialized:", dependency)
+
     return loadedDependency
 
 end
@@ -118,6 +142,15 @@ local function loadDependencies(dependencies, status)
 
 end
 
+function Loader.Load(status)
+
+    local result = loadDependencies({"Library", "Signal", "Settings"}, status or function() end)
+
+    result.Modules = Modules
+
+    return result
+
+end
 
 -- Every module needs to be initialized with:
     -- .new()
@@ -133,18 +166,36 @@ function Loader.StartModule(module)
     assert(module.Available ~= false, "Module unavailable.")
 
     if Running[module] then
+
+        log("Module", module.Name, "is already running.")
         
         Running[module]:Show()
         return Running[module]
 
     end
     
-    -- Loader.Load("...")
+    log("Module", "Starting:", module.Name)
+
+    for _, dependency in module.Dependencies do
+
+        if Loaded[dependency] then
+
+            log("Dependency", dependency, "[Cached]")
+
+        else
+
+            log("Dependency", dependency, "[Required]")
+
+        end
+
+    end
 
     local module_dependencies = loadDependencies(module.Dependencies, print)
 
     local instance = loadModule(module.Path).new(module_dependencies)
     Running[module] = instance
+
+    log("Module", "Successfully started:", module.Name)
 
     if instance.ScreenGui then
 
@@ -161,16 +212,6 @@ function Loader.StartModule(module)
     end
 
     return instance
-
-end
-
-function Loader.Load(status)
-
-    local result = loadDependencies({"Library", "Signal", "Settings"}, status or function() end)
-
-    result.Modules = Modules
-
-    return result
 
 end
 
