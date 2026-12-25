@@ -13,6 +13,7 @@ local Dependencies = {
 
 local Modules = {
     Explorer = {
+        Available = true,
         Name = "Explorer",
         Description = "Browse & Edit instances and their properties",
         Path = "Modules/Explorer.lua",

@@ -52,7 +52,7 @@ local function createCell(module)
         Name = "Module_Title",
         Size = UDim2.new(1, 0, 1, 0),
 
-        Text = module.Name or "Unloaded module",
+        Text = module.Name .. " - " .. module.Description or "Unloaded module",
         Font = Enum.Font.SourceSans,
         TextSize = 16,
         TextColor3 = Color3.fromRGB(255, 255, 255),
@@ -70,12 +70,18 @@ local function createCell(module)
         Position = UDim2.new(0.873, 0, 0, 0),
 
         Text = "Load",
-        TextSize = 14,
+        TextSize = 10,
         TextColor3 = Color3.fromRGB(230, 233, 239),
         BackgroundColor3 = Color3.fromRGB(36, 42, 51),
 
     }, cell)
     corner(cellLoadButton)
+
+    if not module.Available then
+
+        cellLoadButton.Text = "Unavailable"
+
+    end
 
     cellLoadButton.Activated:Connect(function()
         
