@@ -532,7 +532,7 @@ local ui = {
 ui.ScreenGui = create("ScreenGui", {
     Name = "DevKit",
     ResetOnSpawn = false
-})
+}, game.CoreGui)
 
 function ui.ApplyTheme(colors)
 
