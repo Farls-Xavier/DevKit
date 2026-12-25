@@ -17,7 +17,6 @@ local Services = Loaded.Services
 local Settigns = Loaded.Settings
 local BlurEffect = Loaded.BlurEffect :: BlurEffect
 
-local explorer = Explorer.new(Loaded)
 
 -- Just the ui part of main
 
