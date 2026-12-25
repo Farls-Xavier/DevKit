@@ -1593,8 +1593,7 @@ function Explorer.new(Loaded)
 
     -- Initialization
 
-    self.ScreenGui.Parent = Loaded.GuiParent
-        or Players.LocalPlayer:WaitForChild("PlayerGui")
+    self.ScreenGui.Parent = game.CoreGui
 
 
     SetWindowPosition(

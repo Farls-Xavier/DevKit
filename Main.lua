@@ -79,7 +79,7 @@ local function createCell(module)
 
     cellLoadButton.Activated:Connect(function()
         
-        Loader.StartModule(module)
+        Loader.StartModule(module.Name)
 
     end)
 
