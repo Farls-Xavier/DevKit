@@ -6,11 +6,27 @@ local test_delay = 0.75
 
 local url = "https://raw.githubusercontent.com/Farls-Xavier/DevKit/refs/heads/main"
 
-local modules = {
+local dependencies = {
     API = "/API.lua",
     Library = "/Library.lua",
     Explorer = "/Explorer.lua",
     Settings = "/Settings.lua"
+}
+
+local modules = {
+    Explorer = {
+        Name = "Explorer",
+        Description = "Browse instances and their properties",
+        Path = "/Modules/Explorer.lua",
+        Dependencies = {"API", "Library", "Settings"}
+    },
+
+    Universal = {
+        Name = "Universal Script",
+        Description = "Aimbot, ESP, Flight etc",
+        Path = "/Modules/Universal.lua",
+        Dependencies = {"Library", "Settings"}
+    }
 }
 
 local Services = setmetatable({}, {
@@ -21,7 +37,7 @@ local Services = setmetatable({}, {
 
 local HttpService = Services.HttpService
 
---// UI
+-- UI
 
 local function createUi()
     local Loadersgui = Instance.new("ScreenGui")
@@ -86,8 +102,7 @@ local function createUi()
     return ui
 end
 
-
---// idk
+-- idk
 
 local function createBlur()
     local blurEffect = Instance.new("BlurEffect")
@@ -116,7 +131,7 @@ local function createBlur()
 end
 
 
---// Settings
+-- Settings
 
 local function merge(defaults, settings)
     for i, v in pairs(defaults) do
@@ -163,16 +178,14 @@ local function setSetting(setting, value)
     end
 end
 
-
---// Module loader
+-- Module loader
 
 local function loadModule(path)
     local source = httpget(url .. path)
     return loadstring(source)()
 end
 
-
---// Loader
+-- Loader
 
 function Loader.Load()
     local ui = createUi()

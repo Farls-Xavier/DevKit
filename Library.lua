@@ -409,4 +409,156 @@ function Library:SetIcon(imageLabel, iconName, mapName)
     imageLabel.ScaleType = Enum.ScaleType.Crop
 end
 
+-- Ui
+
+local Colors = {
+    Background = Color3.fromRGB(12, 12, 14),
+    Header = Color3.fromRGB(18, 12, 14),
+    Sidebar = Color3.fromRGB(16, 10, 12),
+    Outline = Color3.fromRGB(85, 15, 24),
+
+    Text = Color3.fromRGB(210, 210, 210),
+    SubText = Color3.fromRGB(155, 135, 139),
+
+    Accent = Color3.fromRGB(120, 12, 28),
+    AccentDark = Color3.fromRGB(65, 8, 16),
+    Hover = Color3.fromRGB(38, 15, 19),
+    Active = Color3.fromRGB(90, 12, 25),
+}
+
+local DefaultColors = table.freeze(table.clone(Colors))
+
+local T = setmetatable({}, {
+
+    __index = function(_, key)
+
+        assert(Colors[key], "Unknown theme color: " .. tostring(key))
+
+        return { ThemeKey = key }
+
+    end
+
+})
+
+local function create(class, properties, parent)
+
+    local instance = Instance.new(class)
+
+    for prop, value in properties or {} do
+
+        if prop == "Parent" then
+            continue
+        end
+
+        if type(value) == "table" and value.ThemeKey then
+
+            instance:SetAttribute("Theme_" .. prop, value.ThemeKey)
+
+            value = Colors[value.ThemeKey]
+
+        end
+
+        instance[prop] = value
+
+    end
+
+    instance.Parent = parent or (properties and properties.Parent)
+
+    return instance
+
+end
+
+local function corner(parent, radius)
+
+    return create("UICorner", { CornerRadius = UDim.new(0, radius or 2) }, parent)
+
+end
+
+local function stroke(parent, color, thickness)
+
+    return create("UIStroke", { Color = color or T.Outline, Thickness = thickness or 1 }, parent)
+
+end
+
+local function padding(parent, bottom, left, right, top)
+
+    return create("UIPadding", {
+        PaddingBottom = UDim.new(0, bottom or 0),
+        PaddingLeft = UDim.new(0, left or 0),
+        PaddingRight = UDim.new(0, right or 0),
+        PaddingTop = UDim.new(0, top or 0)
+    }, parent)
+
+end
+
+local function darken(color, amount)
+
+    amount = amount or 10
+
+    return Color3.fromRGB(
+        math.clamp(math.round(color.R * 255) - amount, 0, 255),
+        math.clamp(math.round(color.G * 255) - amount, 0, 255),
+        math.clamp(math.round(color.B * 255) - amount, 0, 255)
+    )
+
+end
+
+local ui = {
+    Colors = Colors,
+    DefaultColors = DefaultColors,
+    Theme = T,
+    Templates = {},
+
+    Create = create,
+    Corner = corner,
+    Stroke = stroke,
+    Padding = padding,
+    Darken = darken
+}
+
+ui.ScreenGui = create("ScreenGui", {
+    Name = "DevKit",
+    ResetOnSpawn = false
+})
+
+function ui.ApplyTheme(colors)
+
+    assert(type(colors) == "table", "colors must be a table")
+
+    for key, color in colors do
+
+        if Colors[key] ~= nil and typeof(color) == "Color3" then
+
+            Colors[key] = color
+
+        end
+
+    end
+
+    for _, instance in ui.ScreenGui:GetDescendants() do
+
+        for attribute, key in instance:GetAttributes() do
+
+            local prop = attribute:match("^Theme_(.+)$")
+
+            if prop and Colors[key] then
+
+                instance[prop] = Colors[key]
+
+            end
+
+        end
+
+    end
+
+end
+
+function ui.ResetTheme()
+
+    ui.ApplyTheme(DefaultColors)
+
+end
+
+Library.Ui = ui
+
 return Library
