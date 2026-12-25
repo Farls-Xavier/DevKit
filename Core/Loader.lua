@@ -145,8 +145,7 @@ end
 
 function Loader.Load(status)
 
-    local result = loadDependencies({"Library", "Signal", "Settings"}, status or function() end)
-
+    local result = loadDependencies({"Library", "Signal", "Settings"}, status or print)
     result.Modules = Modules
 
     return result

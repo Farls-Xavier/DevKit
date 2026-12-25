@@ -37,7 +37,7 @@ local window = create("Frame", {
 corner(window)
 layout(window, 3)
 
-local function createCell(module)
+local function createCell(name, module)
 
     local cell = create("Frame", {
 
@@ -85,7 +85,7 @@ local function createCell(module)
 
     cellLoadButton.Activated:Connect(function()
         
-        Loader.StartModule(module.Name)
+        Loader.StartModule(name)
 
     end)
 
@@ -93,6 +93,6 @@ end
 
 for name, module in Loaded.Modules do
 
-    createCell(module)
+    createCell(name, module)
 
 end
