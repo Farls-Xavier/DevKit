@@ -14,7 +14,7 @@ local Dependencies = {
 local Modules = {
     Explorer = {
         Name = "Explorer",
-        Description = "Browse instances and their properties",
+        Description = "Browse & Edit instances and their properties",
         Path = "Modules/Explorer.lua",
         Dependencies = {"API", "Library", "Settings"}
     },
@@ -118,43 +118,44 @@ local function loadDependencies(dependencies, status)
 
 end
 
-local function noop() 
-end
 
-function Loader.Load(status)
+-- Every module needs to be initialized with:
+    -- .new()
 
-    local result = loadDependencies({"Library", "Signal", "Settings"}, status or noop)
+-- And have these functions:
+    -- :Show()
+    -- :Hide()
+    -- :Unload()
 
-    result.Modules = Modules
+function Loader.StartModule(module)
 
-    return result
+    local module = assert(Modules[module], "Unknown module.")
+    assert(module.Available ~= false, "Module unavailable.")
 
-end
+    if Running[module] then
+        
+        Running[module]:Show()
+        return Running[module]
 
-local function open(name, status)
-
-    local module = assert(Modules[name], "Unknown module")
-    assert(module.Available ~= false, "Module unavailable")
-
-    if Running[name] then
-        Running[name]:Show()
-        return Running[name]
     end
 
-    Loader.Load(status)
-    local context = loadDependencies(module.Dependencies, status)
+    Loader.Load("...")
 
-    status("Opening " .. module.Name .. "...")
+    local module_dependencies = loadDependencies(module.Dependencies)
 
-    local instance = loadModule(module.Path).new(context)
-    Running[name] = instance
+    local instance = loadModule(module.Path).new(module_dependencies)
+    Running[module] = instance
 
     if instance.ScreenGui then
 
         instance.ScreenGui.Destroying:Connect(function()
-            if Running[name] == instance then
-                Running[name] = nil
+            
+            if Running[module] == instance then
+
+                Running[module] = nil
+
             end
+
         end)
 
     end
@@ -163,21 +164,11 @@ local function open(name, status)
 
 end
 
-local loading = false
+function Loader.Load(status)
 
-function Loader.Open(name, status)
+    local result = loadDependencies({"Library", "Signal", "Settings"}, status or function() end)
 
-    if loading then
-        return nil, "Already loading a module"
-    end
-
-    loading = true
-    local success, result = pcall(open, name, status or noop)
-    loading = false
-
-    if not success then
-        return nil, result
-    end
+    result.Modules = Modules
 
     return result
 

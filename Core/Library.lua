@@ -491,6 +491,18 @@ local function padding(parent, bottom, left, right, top)
 
 end
 
+local function layout(parent, spacing, direction, horizontalAlignment, verticalAlignment)
+
+    return create("UIListLayout", {
+        Padding = UDim.new(0, spacing or 0),
+        FillDirection = direction or Enum.FillDirection.Vertical,
+        HorizontalAlignment = horizontalAlignment or Enum.HorizontalAlignment.Left,
+        VerticalAlignment = verticalAlignment or Enum.VerticalAlignment.Top,
+        SortOrder = Enum.SortOrder.LayoutOrder
+    }, parent)
+
+end
+
 local function darken(color, amount)
 
     amount = amount or 10
@@ -513,6 +525,7 @@ local ui = {
     Corner = corner,
     Stroke = stroke,
     Padding = padding,
+    Layout = layout,
     Darken = darken
 }
 
