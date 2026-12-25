@@ -20,10 +20,13 @@ local padding = Ui.Padding
 
 -- Ui creation
 
-local gui = Ui.ScreenGui
+local gui = create("ScreenGui", {
+    Name = "DevKit_Loader",
+    ResetOnSpawn = false
+}, Services.CoreGui)
 
 local window = create("Frame", {
-    Name = "DevKit_Menu",
+    Name = "DevKit_Window",
     AnchorPoint = Vector2.new(0.5, 0.5),
     Position = UDim2.fromScale(0.5, 0.5),
     Size = UDim2.new(0, 450, 0, 300),
@@ -34,7 +37,8 @@ local window = create("Frame", {
 corner(window)
 layout(window, 3)
 
-local function createCell(text)
+local function createCell(module)
+
     local cell = create("Frame", {
 
         Name = "Module_Cell",
@@ -48,7 +52,7 @@ local function createCell(text)
         Name = "Module_Title",
         Size = UDim2.new(1, 0, 1, 0),
 
-        Text = text or "Unloaded module",
+        Text = module.Name or "Unloaded module",
         Font = Enum.Font.SourceSans,
         TextSize = 16,
         TextColor3 = Color3.fromRGB(255, 255, 255),
@@ -63,6 +67,7 @@ local function createCell(text)
 
         Name = "Load_Module",
         Size = UDim2.new(0, 50, 1, 0),
+        Position = UDim2.new(0.873, 0, 0, 0),
 
         Text = "Load",
         TextSize = 14,
@@ -74,9 +79,14 @@ local function createCell(text)
 
     cellLoadButton.Activated:Connect(function()
         
-
+        Loader.StartModule(module)
 
     end)
+
 end
 
-gui.Parent = Services.CoreGui
+for name, module in Loaded.Modules do
+
+    createCell(module)
+
+end

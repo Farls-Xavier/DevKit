@@ -529,11 +529,6 @@ local ui = {
     Darken = darken
 }
 
-ui.ScreenGui = create("ScreenGui", {
-    Name = "DevKit",
-    ResetOnSpawn = false
-})
-
 function ui.ApplyTheme(colors)
 
     assert(type(colors) == "table", "colors must be a table")

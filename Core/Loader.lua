@@ -138,10 +138,10 @@ function Loader.StartModule(module)
         return Running[module]
 
     end
+    
+    -- Loader.Load("...")
 
-    Loader.Load("...")
-
-    local module_dependencies = loadDependencies(module.Dependencies)
+    local module_dependencies = loadDependencies(module.Dependencies, print)
 
     local instance = loadModule(module.Path).new(module_dependencies)
     Running[module] = instance
