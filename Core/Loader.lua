@@ -20,6 +20,14 @@ local Modules = {
         Dependencies = {"API", "Library", "Settings"}
     },
 
+    RemoteSpy = {
+        Available = false,
+        Name = "Remote Spy",
+        Description = "View remote calls and their arguments",
+        Path = "Modules/RSpy.lua",
+        Dependencies = {"Library", "Settings"}
+    },
+
     Universal = {
         Available = false,
         Name = "Universal Script",
@@ -43,7 +51,7 @@ local Running = {}
 
 local Debug = true
 
-local function log(category, ...)
+local function log(category, warning, ...)
 
     if not Debug then
         
@@ -51,7 +59,16 @@ local function log(category, ...)
 
     end
 
-    print("[DevKit] [" .. category .. "]", ...)
+    if warning then
+
+        warn("[DevKit] [" .. category .. "]", ...)
+    
+    else
+
+        print("[DevKit] [" .. category .. "]", ...)
+
+    end
+
 
 end
 
@@ -152,16 +169,10 @@ function Loader.Load(status)
 
 end
 
--- Every module needs to be initialized with:
-    -- .new()
+local loadingModule = false
 
--- And have these functions:
-    -- :Show()
-    -- :Hide()
-    -- :Unload()
-
-function Loader.StartModule(module)
-
+local function startModule(module) -- Making a wrapper here to handle errors better and some issues with loadingModule staying true permanently 
+    
     local module = assert(Modules[module], "Unknown module.")
     assert(module.Available ~= false, "Module unavailable.")
 
@@ -213,6 +224,37 @@ function Loader.StartModule(module)
 
     return instance
 
+end
+
+-- Every module needs to be initialized with:
+    -- .new()
+
+-- And have these functions:
+    -- :Show()
+    -- :Hide()
+    -- :Unload()
+
+function Loader.StartModule(module)
+
+    if loadingModule then
+
+        log("Loader", "Already loading a module.")
+        return false
+
+    end
+
+    loadingModule = true
+
+    local success, result = pcall(startModule, module)
+
+    loadingModule = false
+
+    if not success then
+
+        log("Loader", true, result)
+        return false, result
+
+    end
 end
 
 return Loader
