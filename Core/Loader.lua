@@ -53,6 +53,8 @@ local Debug = true
 
 local function log(category, warning, ...)
 
+    warning = warning or false
+
     if not Debug then
         
         return
