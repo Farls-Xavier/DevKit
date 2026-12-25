@@ -5,10 +5,10 @@ local Loader = assert(loadstring(httpget(url .. "Core/Loader.lua")))()
 
 local Loaded = Loader.Load()
 
-local Ui = Loaded.Library.Ui
+local Ui = Loaded.Modules.Library.Ui
 local Theme = Ui.Theme
-local Services = Loaded.Services
-local Settings = Loaded.Settings
+local Services = Loaded.Modules.Services
+local Settings = Loaded.Modules.Settings
 
 -- Ui creation functions
 
@@ -74,7 +74,7 @@ local function createCell(text)
 
     cellLoadButton.Activated:Connect(function()
         
-        
+
 
     end)
 end
