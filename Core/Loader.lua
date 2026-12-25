@@ -53,21 +53,25 @@ local Debug = true
 
 local function log(category, warning, ...)
 
-    warning = warning or false
-
     if not Debug then
         
         return
 
     end
 
-    if warning then
+    local theMessageCategoryGodHahahaEWGFDLRASFASFJKSDHFJK = "[DevKit] [" .. category .. "]"
 
-        warn("[DevKit] [" .. category .. "]", ...)
-    
+    if warning == true then
+
+        warn(theMessageCategoryGodHahahaEWGFDLRASFASFJKSDHFJK, ...)
+
+    elseif warning == false then
+
+        print(theMessageCategoryGodHahahaEWGFDLRASFASFJKSDHFJK, ...)
+
     else
 
-        print("[DevKit] [" .. category .. "]", ...)
+        print(theMessageCategoryGodHahahaEWGFDLRASFASFJKSDHFJK, warning, ...)
 
     end
 
