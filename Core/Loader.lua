@@ -6,7 +6,7 @@ local url = "https://raw.githubusercontent.com/Farls-Xavier/DevKit/refs/heads/ma
 
 local Dependencies = {
     API = "Core/API.lua",
-    Builder = "Core/Builder.lua",
+    UiBuilder = "Core/UiBuilder.lua",
     Settings = "Core/Settings.lua",
     Signal = "Core/Signal.lua"
 }
@@ -25,7 +25,7 @@ local Modules = {
         Name = "Remote Spy",
         Description = "View remote calls and their arguments",
         Path = "Modules/RSpy.lua",
-        Dependencies = {"Builder", "Settings"}
+        Dependencies = {"UiBuilder", "Settings"}
     },
 
     Universal = {
@@ -33,7 +33,7 @@ local Modules = {
         Name = "Universal Script",
         Description = "Aimbot, ESP, Flight etc",
         Path = "Modules/Universal.lua",
-        Dependencies = {"Builder", "Settings"}
+        Dependencies = {"UiBuilder", "Settings"}
     }
 }
 
@@ -127,10 +127,10 @@ local function loadDependency(dependency, status)
     status("Loading " .. dependency .. "...")
     local loadedDependency
 
-    if dependency == "Builder" then
+    if dependency == "UiBuilder" then
 
         loadedDependency = loadModule(path)
-        
+
     end
 
     if dependency == "Settings" then
@@ -174,7 +174,7 @@ end
 
 function Loader.Load(status)
 
-    local result = loadDependencies({"Builder", "Signal", "Settings"}, status or print)
+    local result = loadDependencies({"UiBuilder", "Signal", "Settings"}, status or print)
     result.Modules = Modules
 
     return result
