@@ -4,19 +4,26 @@ function Universal.new(Loaded)
 
     local self = {}
 
-    self.Library = Loaded.Library
-    self.Settings = Loaded.Settings
-    self.Services = Loaded.Services
+    local Services = Loaded.Services
+    local Settings = Loaded.Settings
+    local Uibuilder = Loaded.Uibuilder
+    local Theme = Uibuilder.Theme
 
     function self:Show()
+
+        self.ScreenGui.Enabled = true
 
     end
 
     function self:Hide()
 
+        self.ScreenGui.Enabled = false
+
     end
 
     function self:Unload()
+
+        self.ScreenGui:Destroy()
 
     end
 

@@ -6,7 +6,7 @@ local url = "https://raw.githubusercontent.com/Farls-Xavier/DevKit/refs/heads/ma
 
 local Dependencies = {
     API = "Core/API.lua",
-    Library = "Core/Library.lua",
+    Builder = "Core/Builder.lua",
     Settings = "Core/Settings.lua",
     Signal = "Core/Signal.lua"
 }
@@ -17,7 +17,7 @@ local Modules = {
         Name = "Explorer",
         Description = "Browse & Edit instances and their properties",
         Path = "Modules/Explorer.lua",
-        Dependencies = {"API", "Library", "Settings"}
+        Dependencies = {"API", "Settings"} -- will port over to ui builder eventually ngl maybe
     },
 
     RemoteSpy = {
@@ -25,7 +25,7 @@ local Modules = {
         Name = "Remote Spy",
         Description = "View remote calls and their arguments",
         Path = "Modules/RSpy.lua",
-        Dependencies = {"Library", "Settings"}
+        Dependencies = {"Builder", "Settings"}
     },
 
     Universal = {
@@ -33,7 +33,7 @@ local Modules = {
         Name = "Universal Script",
         Description = "Aimbot, ESP, Flight etc",
         Path = "Modules/Universal.lua",
-        Dependencies = {"Library", "Settings"}
+        Dependencies = {"Builder", "Settings"}
     }
 }
 
@@ -78,7 +78,7 @@ local function log(category, warning, ...)
 
 end
 
-local function loadModule(path)
+local function loadModule(path, ...)
 
     if Cache[path] ~= nil then
 
@@ -99,7 +99,7 @@ local function loadModule(path)
 
     end
 
-    local result = loaded()
+    local result = loaded(...)
 
     Cache[path] = result
 
@@ -125,7 +125,13 @@ local function loadDependency(dependency, status)
     assert(path, "Unknown dependency: " .. tostring(dependency))
 
     status("Loading " .. dependency .. "...")
-    local loadedDependency = loadModule(path)
+    local loadedDependency
+
+    if dependency == "Builder" then
+
+        loadedDependency = loadModule(path)
+        
+    end
 
     if dependency == "Settings" then
 
@@ -168,7 +174,7 @@ end
 
 function Loader.Load(status)
 
-    local result = loadDependencies({"Library", "Signal", "Settings"}, status or print)
+    local result = loadDependencies({"Builder", "Signal", "Settings"}, status or print)
     result.Modules = Modules
 
     return result

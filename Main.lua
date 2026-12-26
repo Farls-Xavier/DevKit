@@ -5,25 +5,26 @@ local Loader = assert(loadstring(httpget(url .. "Core/Loader.lua")))()
 
 local Loaded = Loader.Load()
 
-local Ui = Loaded.Library.Ui
-local Theme = Ui.Theme
 local Services = Loaded.Services
 local Settings = Loaded.Settings
 
+local gui = Instance.new("ScreenGui")
+gui.Name = "DevKit_Loader"
+gui.ResetOnSpawn = false
+gui.Parent = Services.CoreGui
+
+local Uibuilder = Loaded.Uibuilder
+Uibuilder.ScreenGui = gui
+
 -- Ui creation functions
 
-local create = Ui.Create
-local corner = Ui.Corner
-local stroke = Ui.Stroke
-local layout = Ui.Layout
-local padding = Ui.Padding
+local create = Uibuilder.create
+local corner = Uibuilder.corner
+local stroke = Uibuilder.stroke
+local layout = Uibuilder.layout
+local padding = Uibuilder.padding
 
 -- Ui creation
-
-local gui = create("ScreenGui", {
-    Name = "DevKit_Loader",
-    ResetOnSpawn = false
-}, Services.CoreGui)
 
 local window = create("Frame", {
     Name = "DevKit_Window",
